@@ -1,0 +1,48 @@
+/* TasteFlow shared owner header: one fixed bar on every owner page. */
+:root{--tf-h:60px}
+html{scroll-padding-top:calc(var(--tf-h) + 12px)}
+#tf-nav{position:fixed;top:0;left:0;right:0;z-index:800;height:var(--tf-h);font:500 14px/1.2 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#d9efe5;
+  background:linear-gradient(180deg,rgba(6,28,20,.96),rgba(9,40,29,.9));-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid rgba(120,220,170,.16);transition:box-shadow .25s,background .25s}
+#tf-nav.scrolled{box-shadow:0 10px 30px -12px rgba(0,0,0,.55)}
+#tf-nav *{box-sizing:border-box}
+#tfn-spacer{height:var(--tf-h)}
+.tfn-in{max-width:1480px;height:100%;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:22px}
+.tfn-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+.tfn-mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#04140d;background:linear-gradient(135deg,#5af0b8,#12a577);box-shadow:0 4px 14px -4px rgba(47,224,160,.7)}
+.tfn-name{font-weight:700;font-size:17px;letter-spacing:.01em}.tfn-name i{color:#2fe0a0;font-style:normal}
+.tfn-sep{width:1px;height:20px;background:rgba(255,255,255,.2)}
+.tfn-page{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#8fd9bb}
+.tfn-links{display:flex;align-items:center;gap:2px;flex:1;min-width:0}
+.tfn-links a,.tfn-more>button{position:relative;color:#cfe8dc;text-decoration:none;padding:8px 12px;border-radius:10px;border:0;background:none;font:inherit;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.tfn-links a:hover,.tfn-more>button:hover{background:rgba(255,255,255,.08);color:#fff}
+.tfn-links a[aria-current=page]{color:#fff;background:rgba(47,224,160,.14)}
+.tfn-links a[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:-9px;height:2px;border-radius:2px;background:linear-gradient(90deg,#2fe0a0,#8ff7d0);box-shadow:0 0 10px #2fe0a0}
+#tf-nav a:focus-visible,#tf-nav button:focus-visible{outline:2px solid #2fe0a0;outline-offset:2px}
+.tfn-more{position:relative}
+.tfn-menu{position:absolute;top:calc(100% + 10px);left:0;min-width:220px;padding:6px;border-radius:14px;background:rgba(8,32,24,.97);border:1px solid rgba(120,220,170,.18);box-shadow:0 24px 50px -16px rgba(0,0,0,.7);
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.tfn-more.open .tfn-menu{opacity:1;visibility:visible;transform:none}
+.tfn-menu a{display:block}
+.tfn-right{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
+.tfn-actions{display:flex;align-items:center;gap:10px}
+.tfn-actions .btn{padding:7px 12px;font-size:13px;border-radius:9px;margin:0;white-space:nowrap}
+.tfn-actions .live{display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;color:#cfe8dc;font-size:13px}
+.tfn-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#e8fff4}
+.tfn-chip i{width:7px;height:7px;border-radius:50%;background:#3ee08f;color:#3ee08f;animation:tfnp 2s infinite}
+@keyframes tfnp{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.tfn-out{font:inherit;font-weight:600;cursor:pointer;color:#e8fff4;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:6px 14px;transition:background .2s,border-color .2s}
+.tfn-out:hover{background:rgba(255,107,94,.18);border-color:#ff8a7a}
+.tfn-burger{display:none;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);cursor:pointer;position:relative}
+.tfn-burger span,.tfn-burger span::before,.tfn-burger span::after{content:"";position:absolute;left:10px;width:16px;height:2px;background:#e8fff4;border-radius:2px;transition:transform .25s,opacity .2s}
+.tfn-burger span{top:18px}.tfn-burger span::before{left:0;top:-5px}.tfn-burger span::after{left:0;top:5px}
+#tf-nav.open .tfn-burger span{background:transparent}#tf-nav.open .tfn-burger span::before{transform:translateY(5px) rotate(45deg)}#tf-nav.open .tfn-burger span::after{transform:translateY(-5px) rotate(-45deg)}
+/* hide each page's own old header so every owner page looks identical */
+body.tfn-on>header.bar,body.tfn-on>header.topbar,body.tfn-on>header.site-header,body.tfn-on .owner-back{display:none!important}
+body.tfn-on #sp{top:var(--tf-h)}body.tfn-on .modal{z-index:1100}
+@media(max-width:1100px){.tfn-page,.tfn-sep{display:none}.tfn-links{position:fixed;left:0;right:0;top:var(--tf-h);flex-direction:column;align-items:stretch;gap:2px;padding:10px 14px 16px;background:rgba(6,28,20,.98);border-bottom:1px solid rgba(120,220,170,.18);
+    max-height:calc(100vh - var(--tf-h));overflow:auto;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.22s}
+  #tf-nav.open .tfn-links{transform:none;opacity:1;visibility:visible}.tfn-links a{padding:12px 14px}.tfn-links a[aria-current=page]::after{display:none}
+  .tfn-more>button{display:none}.tfn-menu{position:static;opacity:1;visibility:visible;transform:none;background:none;border:0;box-shadow:none;padding:0;min-width:0}.tfn-burger{display:block}}
+@media(max-width:640px){:root{--tf-h:56px}.tfn-in{padding:0 12px;gap:10px}.tfn-chip{display:none}.tfn-name{font-size:15px}.tfn-out{padding:5px 10px;font-size:13px}.tfn-actions .live{display:none}}
+@media print{#tf-nav,#tfn-spacer{display:none}}

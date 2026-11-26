@@ -1,0 +1,597 @@
+/* =====================================================================
+   css/home.css : AI hero (#tf-hero .tfh), how-it-works (#agents-preview .tfa), wave divider
+   Link order in index.html: style.css -> tf-design.css -> home.css
+   Uses tokens from tf-design.css (--fx-em, --fx-ease, --fx-display ...).
+   ===================================================================== */
+
+.tfh,
+.tfa {
+  --ink: #07090a;
+  --ink2: #0b100e;
+  --em: #34d399;
+  --em-rgb: 52, 211, 153;
+  position: relative;
+  isolation: isolate;
+  color: #eef4f0;
+  background: var(--ink);
+  font-family: "DM Sans", var(--fx-body);
+}
+
+/* ---------------------------- HERO ---------------------------- */
+.tfh {
+  min-height: min(88vh, 760px);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(64px, 10vw, 120px) clamp(18px, 5vw, 72px)
+    clamp(90px, 10vw, 130px);
+}
+.tfh .fx-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.tfh-glow {
+  position: absolute;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      40vmax 30vmax at 78% 12%,
+      rgba(var(--em-rgb), 0.24),
+      transparent 62%
+    ),
+    radial-gradient(
+      34vmax 26vmax at 8% 80%,
+      rgba(185, 167, 255, 0.14),
+      transparent 60%
+    ),
+    radial-gradient(
+      30vmax 24vmax at 50% 110%,
+      rgba(16, 185, 129, 0.18),
+      transparent 62%
+    );
+  animation: tfhDrift 22s ease-in-out infinite alternate;
+}
+@keyframes tfhDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-3%, 4%, 0) scale(1.1);
+  }
+}
+.tfh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0/48px
+      48px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0
+      0/48px 48px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 40%,
+    #000 15%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 15%, transparent 70%);
+  animation: tfhGrid 18s linear infinite;
+}
+@keyframes tfhGrid {
+  to {
+    background-position:
+      48px 48px,
+      48px 48px;
+  }
+}
+
+.tfh-inner {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+.tfh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 700 0.74rem var(--fx-mono);
+  letter-spacing: 0.22em;
+  color: var(--em);
+}
+.tfh-eyebrow i {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--em);
+  box-shadow: 0 0 12px var(--em);
+}
+.tfh-eyebrow i::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid var(--em);
+  animation: tfRipple 2.2s ease-out infinite;
+}
+@keyframes tfRipple {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.tfh .tfh-title {
+  margin: 0;
+  max-width: 16ch;
+  font:
+    600 clamp(2.5rem, 7vw, 5.4rem)/1.02 "Playfair Display",
+    var(--fx-display);
+  letter-spacing: -0.02em;
+  color: #f4faf6;
+  text-wrap: balance;
+  animation: tfRise 1s var(--fx-ease) 0.1s backwards;
+}
+.tfh .tfh-title .fx-grad {
+  font-style: italic;
+  animation: fxGradShift 9s linear infinite;
+  filter: drop-shadow(0 0 22px rgba(var(--em-rgb), 0.35));
+}
+.tfh .tfh-sub {
+  margin: 0;
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.7;
+  color: #a9b8b0;
+  animation: tfRise 1s var(--fx-ease) 0.25s backwards;
+}
+@keyframes tfRise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.tfh-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  animation: tfRise 1s var(--fx-ease) 0.4s backwards;
+}
+.tfh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: #eef4f0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.35s var(--fx-ease),
+    border-color 0.25s,
+    box-shadow 0.35s,
+    background 0.25s;
+}
+.tfh-btn:hover {
+  border-color: rgba(var(--em-rgb), 0.6);
+  background: rgba(var(--em-rgb), 0.1);
+  box-shadow: 0 10px 34px rgba(var(--em-rgb), 0.2);
+}
+.tfh-btn.primary {
+  color: #04130d;
+  border: 0;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  box-shadow: 0 8px 30px rgba(16, 185, 129, 0.35);
+  animation: tfPulseBtn 3.2s ease-in-out 1.6s infinite;
+}
+.tfh-btn.primary:hover {
+  box-shadow: 0 14px 44px rgba(16, 185, 129, 0.55);
+  background: linear-gradient(135deg, #34d399, #10b981);
+}
+@keyframes tfPulseBtn {
+  0%,
+  100% {
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.35);
+  }
+  50% {
+    box-shadow: 0 8px 48px rgba(16, 185, 129, 0.6);
+  }
+}
+.tfh-btn:active {
+  transform: scale(0.96);
+}
+
+.tfh-chips {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tfh-chips li {
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #cfe3d8;
+  background: rgba(var(--em-rgb), 0.09);
+  border: 1px solid rgba(var(--em-rgb), 0.22);
+  animation: tfChip 0.7s var(--fx-ease) backwards;
+}
+.tfh-chips li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--em);
+  font-weight: 700;
+}
+.tfh-chips li:nth-child(1) {
+  animation-delay: 0.6s;
+}
+.tfh-chips li:nth-child(2) {
+  animation-delay: 0.7s;
+}
+.tfh-chips li:nth-child(3) {
+  animation-delay: 0.8s;
+}
+@keyframes tfChip {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tfh-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  width: 22px;
+  height: 36px;
+  margin-left: -11px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+}
+.tfh-scroll i {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: var(--em);
+  animation: tfScroll 1.8s ease-in-out infinite;
+}
+@keyframes tfScroll {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ------------------------ HOW IT WORKS ------------------------ */
+.tfa {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  background: var(--ink2);
+  padding: clamp(56px, 8vw, 100px) clamp(18px, 5vw, 72px)
+    clamp(70px, 9vw, 120px);
+}
+.tfa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    40vmax 28vmax at 90% 20%,
+    rgba(var(--em-rgb), 0.12),
+    transparent 62%
+  );
+}
+.tfa-copy {
+  display: grid;
+  gap: 20px;
+  max-width: 620px;
+  margin-left: auto;
+  width: 100%;
+}
+.tfa h2 {
+  margin: 0;
+  font:
+    600 clamp(2rem, 4.6vw, 3.4rem)/1.08 "Playfair Display",
+    var(--fx-display);
+  letter-spacing: -0.015em;
+  color: #f4faf6;
+  text-wrap: balance;
+}
+
+.tfa-steps {
+  list-style: none;
+  counter-reset: st;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  position: relative;
+}
+.tfa-steps::before {
+  content: "";
+  position: absolute;
+  left: 30px;
+  top: 30px;
+  bottom: 30px;
+  width: 2px;
+  background: linear-gradient(var(--em), rgba(var(--em-rgb), 0.05));
+  opacity: 0.5;
+}
+.tfa-steps li {
+  counter-increment: st;
+  position: relative;
+  padding: 16px 18px 16px 76px;
+  border-radius: 16px;
+  color: #a9b8b0;
+  line-height: 1.55;
+  font-size: 0.97rem;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.025)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition:
+    transform 0.4s var(--fx-ease),
+    border-color 0.3s,
+    box-shadow 0.4s,
+    background 0.3s;
+}
+.tfa-steps li b {
+  color: #eef4f0;
+  font-weight: 700;
+}
+.tfa-steps li::before {
+  content: counter(st);
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font: 700 0.85rem var(--fx-mono);
+  color: #04130d;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  box-shadow: 0 0 18px rgba(var(--em-rgb), 0.45);
+}
+.tfa-steps li:hover {
+  transform: translateX(6px);
+  border-color: rgba(var(--em-rgb), 0.45);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.4),
+    0 0 28px rgba(var(--em-rgb), 0.12);
+}
+
+.tfa-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 6px;
+}
+.tfa-stats > div {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  position: relative;
+  overflow: hidden;
+}
+.tfa-stats > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--em), transparent);
+  animation: tfSweep 5s ease-in-out infinite;
+}
+.tfa-stats > div:nth-child(2)::before {
+  animation-delay: 1.2s;
+}
+.tfa-stats > div:nth-child(3)::before {
+  animation-delay: 2.4s;
+}
+@keyframes tfSweep {
+  0% {
+    left: -60%;
+  }
+  55%,
+  100% {
+    left: 120%;
+  }
+}
+.tfa-stats b {
+  font:
+    700 clamp(1.8rem, 3.4vw, 2.6rem)/1 "Playfair Display",
+    var(--fx-display);
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tfa-stats span {
+  font: 600 0.68rem var(--fx-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #74847b;
+}
+
+/* illustration card */
+.tfa-fig {
+  margin: 0;
+  position: relative;
+  padding: 18px;
+  border-radius: 26px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0.025)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    inset 0 0 70px rgba(var(--em-rgb), 0.05);
+  overflow: hidden;
+}
+.tfa-fig::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(var(--em-rgb), 0.18),
+    transparent 70deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 75%);
+  mask-image: radial-gradient(circle, #000 20%, transparent 75%);
+  animation: fxOrbit 14s linear infinite;
+  opacity: 0.7;
+}
+.tfa-fig svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tfa-fig figcaption {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.tfa-tag {
+  font: 600 0.66rem var(--fx-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  color: #f2b35e;
+  background: rgba(242, 179, 94, 0.12);
+}
+.tfa-say {
+  min-height: 1.4em;
+  font-size: 0.84rem;
+  color: #cfe3d8;
+  overflow-wrap: anywhere;
+}
+.tfa-say:not(:empty) {
+  animation: tfRise 0.5s var(--fx-ease) both;
+}
+
+/* wave into the cream menu section */
+.tf-wave {
+  display: block;
+  height: clamp(36px, 5vw, 70px);
+  background: var(--ink2, #0b100e);
+  line-height: 0;
+  margin-top: -1px;
+}
+.tf-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .tfa {
+    grid-template-columns: 1fr;
+  }
+  .tfa-copy {
+    margin: 0 auto;
+  }
+  .tfh .tfh-title {
+    max-width: none;
+  }
+}
+@media (max-width: 520px) {
+  .tfa-stats {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .tfa-stats > div {
+    padding: 12px;
+  }
+  .tfa-steps li {
+    padding-left: 64px;
+  }
+  .tfh-btn {
+    padding: 12px 20px;
+  }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tfh-glow,
+  .tfh::after,
+  .tfh-eyebrow i::after,
+  .tfh .tfh-title,
+  .tfh .tfh-sub,
+  .tfh-cta,
+  .tfh-btn.primary,
+  .tfh-chips li,
+  .tfh-scroll i,
+  .tfa-stats > div::before,
+  .tfa-fig::before,
+  .tfh .tfh-title .fx-grad {
+    animation: none !important;
+  }
+}

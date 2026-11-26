@@ -1,0 +1,327 @@
+/* =====================================================================
+   TasteFlow design system v2: charcoal, emerald, glass.
+   Loaded LAST on every page. Dark pages carry <body class="fx-dark">.
+   Brand premise: "every order is a conversation between agents" (flow, hand-offs, light travelling between nodes).
+   Type trio: Iowan/Palatino serif display, system sans body, system mono labels. No external fonts or libraries.
+   ===================================================================== */
+:root{
+  --fx-bg:#07090a; --fx-bg2:#0b100e; --fx-surface:rgba(255,255,255,.045); --fx-surface2:rgba(255,255,255,.08);
+  --fx-line:rgba(255,255,255,.09); --fx-line2:rgba(255,255,255,.18);
+  --fx-text:#eef4f0; --fx-text2:#a9b8b0; --fx-text3:#74847b;
+  --fx-em:#34d399; --fx-em2:#10b981; --fx-em-deep:#064e3b; --fx-em-soft:rgba(52,211,153,.12); --fx-glow:rgba(52,211,153,.38);
+  --fx-amber:#f2b35e; --fx-red:#f87171; --fx-blue:#7cb9ff; --fx-violet:#b9a7ff;
+  --fx-radius:18px; --fx-ease:cubic-bezier(.22,1,.36,1);
+  --fx-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --fx-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fx-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html{overflow-x:clip}
+body{overflow-x:clip}
+
+/* ---------- dark pages: re-map every legacy variable family so existing CSS follows the new identity ---------- */
+body.fx-dark{
+  --green:#34d399; --green-2:#10b981; --green-soft:rgba(52,211,153,.12); --orange:#f2b35e;
+  --cream:#07090a; --card:rgba(255,255,255,.045); --text:#eef4f0; --muted:#a9b8b0; --line:rgba(255,255,255,.09);
+  --danger:#f87171; --ok:#34d399; --shadow:0 24px 70px rgba(0,0,0,.5);
+  --bg:#07090a; --panel:#0b100e; --panel2:rgba(255,255,255,.08); --accent:#f2b35e; --red:#f87171; --amber:#f2b35e; --blue:#7cb9ff; --violet:#b9a7ff;
+  background:var(--fx-bg); color:var(--fx-text); font-family:var(--fx-body); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  position:relative; min-height:100vh;
+}
+body.fx-dark::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1100px 640px at 80% -10%,rgba(16,185,129,.16),transparent 62%),radial-gradient(900px 600px at -5% 30%,rgba(52,211,153,.07),transparent 58%),radial-gradient(700px 500px at 50% 115%,rgba(16,185,129,.09),transparent 60%)}
+body.fx-dark h1,body.fx-dark h2,body.fx-dark h3{font-family:var(--fx-display);letter-spacing:-.012em;color:var(--fx-text)}
+body.fx-dark ::selection{background:rgba(52,211,153,.35)}
+body.fx-dark a{color:inherit}
+body.fx-dark :focus-visible{outline:2px solid var(--fx-em);outline-offset:3px;border-radius:8px}
+
+/* top bars (header.bar only: kitchen tickets also use a class named "bar" for their progress line) */
+.fx-dark .topbar,.fx-dark header.bar,.fx-dark .top{background:rgba(7,9,10,.72)!important;backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--fx-line)!important}
+.fx-dark .brand{color:var(--fx-text)}
+.fx-dark .brand small{color:var(--fx-text3)}
+.fx-dark .brand-mark,.fx-dark .mark{background:linear-gradient(135deg,var(--fx-em),var(--fx-em2))!important;color:#04130d!important;box-shadow:0 0 26px var(--fx-glow)}
+.fx-dark .dot{color:var(--fx-em)}
+.fx-dark .topbar nav a,.fx-dark header.bar nav a,.fx-dark .top nav a{color:var(--fx-text2);border-bottom:2px solid transparent;transition:color .25s var(--fx-ease),border-color .25s var(--fx-ease)}
+.fx-dark .topbar nav a:hover,.fx-dark header.bar nav a:hover,.fx-dark .top nav a:hover{color:var(--fx-text)}
+.fx-dark .topbar nav a[aria-current],.fx-dark header.bar nav a[aria-current]{color:var(--fx-em);border-color:var(--fx-em)}
+
+/* buttons */
+.fx-dark .ghost,.fx-dark .chip{background:var(--fx-surface);border:1px solid var(--fx-line2);color:var(--fx-text);transition:background .25s,border-color .25s,transform .25s var(--fx-ease)}
+.fx-dark .ghost:hover,.fx-dark .chip:hover{background:var(--fx-surface2);border-color:rgba(52,211,153,.5)}
+.fx-dark .btn,.fx-dark .composer button,.fx-dark .typed button,.fx-dark .finder button,.fx-dark button.primary{background:linear-gradient(135deg,var(--fx-em),var(--fx-em2));color:#04130d;border:0;font-weight:700;box-shadow:0 8px 28px rgba(16,185,129,.28);transition:transform .25s var(--fx-ease),box-shadow .25s,filter .25s}
+.fx-dark .btn:hover,.fx-dark .composer button:hover{filter:brightness(1.08);box-shadow:0 10px 36px rgba(16,185,129,.42)}
+.fx-dark .btn.ghost{background:var(--fx-surface);color:var(--fx-text);border:1px solid var(--fx-line2);box-shadow:none}
+.fx-dark .danger{background:transparent;border-color:rgba(248,113,113,.6);color:#fca5a5}
+
+/* glass surfaces */
+.fx-dark .panel,.fx-dark .card,.fx-dark .score,.fx-dark .kpi,.fx-dark .side,.fx-dark .col{
+  background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.028))!important;border:1px solid var(--fx-line)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--fx-radius)}
+.fx-dark .fx-spot{position:relative;overflow:hidden}
+.fx-dark .fx-spot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;border-radius:inherit;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(52,211,153,.12),transparent 60%)}
+.fx-dark .fx-spot:hover::after{opacity:1}
+
+/* chat + cards (console family) */
+.fx-dark .msg.bot{background:rgba(255,255,255,.06);color:var(--fx-text);border:1px solid var(--fx-line)}
+.fx-dark .msg.user{background:linear-gradient(135deg,var(--fx-em),var(--fx-em2));color:#04130d}
+.fx-dark .msg.error{background:rgba(248,113,113,.12);color:#fecaca;border:1px solid rgba(248,113,113,.3)}
+.fx-dark .msg{animation:fxMsgIn .45s var(--fx-ease) both}
+.fx-dark .msg.live{background:rgba(255,255,255,.06)!important;border-color:var(--fx-line2)}
+.fx-dark .dish{background:rgba(255,255,255,.05);border:1px solid var(--fx-line)}
+.fx-dark .dish b,.fx-dark .t-head b{color:var(--fx-text)}
+.fx-dark .price{color:var(--fx-em)}
+.fx-dark .dish-meta,.fx-dark .reasons,.fx-dark .muted,.fx-dark .sub{color:var(--fx-text2)}
+.fx-dark .dish button{background:var(--fx-em);color:#04130d}
+.fx-dark .quick button{background:var(--fx-surface);color:var(--fx-text);border-color:var(--fx-line2)}
+.fx-dark .quick button.primary{background:var(--fx-em);color:#04130d;border-color:var(--fx-em)}
+.fx-dark .chips button{background:var(--fx-em-soft);color:var(--fx-em);border:1px solid rgba(52,211,153,.18)}
+.fx-dark .composer input,.fx-dark .typed input,.fx-dark .finder input,.fx-dark .toolbar input,.fx-dark .toolbar select,.fx-dark .probe input,.fx-dark .probe select{background:rgba(255,255,255,.05);border:1px solid var(--fx-line2);color:var(--fx-text)}
+.fx-dark .composer input::placeholder,.fx-dark .typed input::placeholder{color:var(--fx-text3)}
+.fx-dark .lane{background:rgba(255,255,255,.04);border-color:var(--fx-line)}
+.fx-dark .lane.active{background:rgba(52,211,153,.14);border-color:var(--fx-em)}
+.fx-dark .lane.used{background:var(--fx-em-soft);border-color:rgba(52,211,153,.35)}
+.fx-dark .run-summary,.fx-dark .pill{background:var(--fx-em-soft);color:var(--fx-em)}
+.fx-dark .step,.fx-dark .cart-line,.fx-dark .kv{border-color:var(--fx-line)}
+.fx-dark .step pre{background:rgba(0,0,0,.35);color:var(--fx-text2)}
+.fx-dark .insight{background:rgba(242,179,94,.08);border-left-color:var(--fx-amber)}
+.fx-dark .run-row{background:var(--fx-surface);border-color:var(--fx-line);color:var(--fx-text)}
+.fx-dark .guarantee{color:var(--fx-text3);border-top-color:var(--fx-line)}
+.fx-dark .level.light{background:rgba(52,211,153,.14);color:var(--fx-em)}
+.fx-dark .level.moderate{background:rgba(242,179,94,.14);color:var(--fx-amber)}
+.fx-dark .level.busy{background:rgba(248,113,113,.14);color:var(--fx-red)}
+
+/* track */
+.fx-dark .ring-bg{stroke:rgba(255,255,255,.08)}
+.fx-dark .ring-fg{stroke:var(--fx-em);filter:drop-shadow(0 0 8px rgba(52,211,153,.55))}
+.fx-dark .hero[data-state=delayed]{background:linear-gradient(180deg,rgba(242,179,94,.12),rgba(255,255,255,.03))!important;border-color:rgba(242,179,94,.5)!important}
+.fx-dark .hero[data-state=ready]{background:linear-gradient(180deg,rgba(52,211,153,.14),rgba(255,255,255,.03))!important;border-color:rgba(52,211,153,.5)!important}
+.fx-dark .hero[data-state=delayed] .ring-fg{stroke:var(--fx-amber);filter:drop-shadow(0 0 8px rgba(242,179,94,.55))}
+.fx-dark .clock{color:var(--fx-text)}
+.fx-dark .steps li::before,.fx-dark .steps li::after{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.1)}
+.fx-dark .steps li.done::before,.fx-dark .steps li.done::after{background:var(--fx-em);border-color:var(--fx-em)}
+.fx-dark .steps li.current::before{background:#07090a;border-color:var(--fx-em);box-shadow:0 0 0 5px rgba(52,211,153,.22)}
+.fx-dark .steps li.done,.fx-dark .items li{color:var(--fx-text)}
+.fx-dark #comment{background:rgba(255,255,255,.05);border-color:var(--fx-line2);color:var(--fx-text)}
+.fx-dark .stars button{color:rgba(255,255,255,.18)}
+.fx-dark .stars button.on{color:#fbbf24}
+
+/* kitchen board */
+.fx-dark.board-page{background:var(--fx-bg)}
+.fx-dark .col{border-radius:20px}
+.fx-dark .ticket{background:rgba(255,255,255,.065);color:var(--fx-text);border:1px solid var(--fx-line);border-left-width:5px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.fx-dark .ticket.late{background:rgba(248,113,113,.09)}
+.fx-dark .count{background:rgba(255,255,255,.09);color:var(--fx-text)}
+.fx-dark .note{background:rgba(242,179,94,.14);color:#fde7c0}
+.fx-dark .ticket .bar{background:rgba(255,255,255,.09)}
+.fx-dark .ticket .bar i{background:var(--fx-em)}
+.fx-dark .chip2{background:var(--fx-em-soft);color:var(--fx-em)}
+.fx-dark .chip2.web{background:rgba(255,255,255,.08);color:var(--fx-text2)}
+.fx-dark .meter b,.fx-dark .t-items .q{color:var(--fx-em)}
+.fx-dark .advance{color:#04130d}
+.fx-dark .empty-col{color:var(--fx-text3)}
+
+/* login */
+.fx-dark.login-page{display:grid;place-items:center}
+.fx-dark .roles label{border-color:var(--fx-line2);background:var(--fx-surface)}
+.fx-dark .roles label:has(input:checked){border-color:var(--fx-em);background:var(--fx-em-soft)}
+.fx-dark .pin input,.fx-dark .pin{color:var(--fx-text)}
+.fx-dark .pin input{background:rgba(255,255,255,.05);border-color:var(--fx-line2)}
+.fx-dark .notice{background:rgba(242,179,94,.12);color:#fde7c0}
+.fx-dark .err{color:#fca5a5}
+
+/* motion primitives */
+@keyframes fxMsgIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fxPageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fxPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes fxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fxShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+body.fx-page-in{animation:fxPageIn .55s var(--fx-ease) both}
+html.fx-leaving body{opacity:0;transition:opacity .16s ease-in}
+.fx-js [data-reveal]{opacity:0;transform:translateY(20px) scale(.985);transition:opacity .75s var(--fx-ease),transform .75s var(--fx-ease);transition-delay:var(--fx-d,0ms)}
+.fx-js [data-reveal].in{opacity:1;transform:none}
+.fx-grad{background:linear-gradient(100deg,#d7fbe9,#34d399,#a7f3d0,#34d399,#d7fbe9);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fx-magnetic{will-change:transform;transition:transform .35s var(--fx-ease)}
+.fx-typing{display:inline-flex;gap:5px;align-items:center;padding:4px 2px}
+.fx-typing i{width:7px;height:7px;border-radius:50%;background:var(--fx-em);animation:fxPulse 1.1s infinite}
+.fx-typing i:nth-child(2){animation-delay:.18s}.fx-typing i:nth-child(3){animation-delay:.36s}
+.fx-skel{border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04));background-size:200% 100%;animation:fxShimmer 1.6s linear infinite}
+.fx-dark .msg.typing{width:fit-content}
+
+/* kitchen tickets: only NEW tickets enter, and tickets that change column animate their move (see board.js) */
+@keyframes fxTicketIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fxTicketMove{0%{opacity:.35;transform:translateX(-18px) scale(.98);box-shadow:0 0 0 2px var(--fx-em),0 0 38px var(--fx-glow)}100%{opacity:1;transform:none;box-shadow:0 14px 40px rgba(0,0,0,.4)}}
+.fx-dark .ticket.enter{animation:fxTicketIn .55s var(--fx-ease) both}
+.fx-dark .ticket.moved{animation:fxTicketMove .8s var(--fx-ease) both}
+.fx-dark .advance{transition:transform .2s var(--fx-ease),filter .2s}
+.fx-dark .advance:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.fx-dark .advance:active{transform:scale(.98)}
+
+/* hidden tab or off-screen: stop every loop (animation-play-state is not inherited, so target all) */
+body.fx-paused *,body.fx-paused *::before,body.fx-paused *::after{animation-play-state:paused!important}
+
+/* very large screens (4K): scale the whole interface so text and controls stay a sensible size */
+@media (min-width:2200px){html{zoom:1.22}}
+@media (min-width:2800px){html{zoom:1.55}}
+@media (min-width:3500px){html{zoom:1.95}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .fx-js [data-reveal]{opacity:1!important;transform:none!important}
+}
+
+
+/* =====================================================================
+   MOTION LAYER v3: pure CSS. No JavaScript is needed for anything below.
+   Every effect is progressive: browsers without a feature simply show the finished state.
+   Rules followed: ease on everything, nothing snaps, entrance animations use fill-mode "backwards"
+   (so hover effects keep working afterwards), transforms/opacity only on big surfaces, one calm
+   ambient layer, and everything stops under prefers-reduced-motion.
+   ===================================================================== */
+@property --fx-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+/* ---- 0. Smooth cross-page transitions (Chrome/Edge 126+, Safari 18.2+) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fxVtOut .26s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:fxVtIn .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes fxVtOut{to{opacity:0;transform:scale(.985) translateY(-8px);filter:blur(5px)}}
+@keyframes fxVtIn{from{opacity:0;transform:translateY(14px) scale(1.006);filter:blur(5px)}}
+
+/* ---- 1. Ambient light: a slow aurora and whisper-level drifting particles (compositor-only transforms) ---- */
+body.fx-dark::before{inset:-22vmax;
+  background:radial-gradient(42vmax 34vmax at 72% 18%,rgba(16,185,129,.21),transparent 70%),radial-gradient(34vmax 30vmax at 12% 62%,rgba(52,211,153,.10),transparent 70%),radial-gradient(30vmax 26vmax at 62% 96%,rgba(6,95,70,.24),transparent 72%);
+  will-change:transform;animation:fxAurora 38s ease-in-out infinite alternate}
+@keyframes fxAurora{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-3vmax,2vmax,0) scale(1.07)}100%{transform:translate3d(2.5vmax,-3vmax,0) scale(1.02) rotate(.9deg)}}
+body.fx-dark::after{content:"";position:fixed;left:0;right:0;top:0;height:200vh;z-index:-1;pointer-events:none;opacity:.5;will-change:transform;
+  background-image:
+    radial-gradient(circle 1.6px at 6% 14%,rgba(52,211,153,.9),transparent),radial-gradient(circle 1.2px at 17% 71%,rgba(167,243,208,.8),transparent),
+    radial-gradient(circle 2.2px at 23% 38%,rgba(52,211,153,.55),transparent),radial-gradient(circle 1.4px at 31% 88%,rgba(52,211,153,.8),transparent),
+    radial-gradient(circle 1.2px at 39% 22%,rgba(167,243,208,.7),transparent),radial-gradient(circle 2px at 46% 57%,rgba(52,211,153,.6),transparent),
+    radial-gradient(circle 1.5px at 54% 9%,rgba(52,211,153,.85),transparent),radial-gradient(circle 1.2px at 61% 80%,rgba(167,243,208,.75),transparent),
+    radial-gradient(circle 2.4px at 68% 33%,rgba(52,211,153,.5),transparent),radial-gradient(circle 1.4px at 74% 64%,rgba(52,211,153,.85),transparent),
+    radial-gradient(circle 1.2px at 82% 17%,rgba(167,243,208,.8),transparent),radial-gradient(circle 2px at 88% 91%,rgba(52,211,153,.6),transparent),
+    radial-gradient(circle 1.5px at 93% 46%,rgba(52,211,153,.8),transparent),radial-gradient(circle 1.3px at 11% 52%,rgba(167,243,208,.7),transparent);
+  background-size:100% 100vh;background-repeat:repeat-y;animation:fxRise 95s linear infinite}
+@keyframes fxRise{to{transform:translate3d(0,-100vh,0)}}
+
+/* ---- 2. Scroll-driven reveals (no JS). Stagger by sibling position. ---- */
+@keyframes fxReveal{from{opacity:0;transform:translateY(38px) scale(.965)}to{opacity:1;transform:none}}
+@keyframes fxRiseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fxStageIn{from{opacity:0;clip-path:inset(7% round 26px);transform:scale(.97)}to{opacity:1;clip-path:inset(0 round 26px);transform:none}}
+@keyframes fxSlideIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes fxGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fxProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports (animation-timeline:view()){
+  .fx-dark .panel:not(.ag-stage),.fx-dark .card,.fx-dark .fail,.fx-dark .dish,.fx-dark .hist li,.fx-dark .run-row{
+    animation:fxReveal linear backwards;animation-timeline:view();animation-range:entry 4% entry 44%}
+  .fx-dark .dish:nth-child(2n),.fx-dark .hist li:nth-child(2n){animation-range:entry 9% entry 48%}
+  .fx-dark .dish:nth-child(3n),.fx-dark .hist li:nth-child(3n){animation-range:entry 14% entry 52%}
+  .fx-js [data-reveal]{opacity:1;transform:none;transition:none}   /* the browser handles reveals natively, so the JS fallback stands down */
+  /* reading-progress line under every sticky top bar */
+  .fx-dark .topbar::after,.fx-dark header.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;transform-origin:left;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--fx-em),#a7f3d0);box-shadow:0 0 12px var(--fx-glow);animation:fxProgress linear both;animation-timeline:scroll(root)}
+}
+
+/* ---- 3. Page-load choreography: each group enters in its own rhythm ---- */
+.fx-dark :is(.kpis,.scores,.ag-stats,.stats)>*,.fx-dark :is(.ag-title,.intro)>*{animation:fxRiseIn .9s var(--fx-ease) backwards}
+.fx-dark :is(.kpis,.scores,.ag-stats,.stats)>:nth-child(2),.fx-dark :is(.ag-title,.intro)>:nth-child(2){animation-delay:.07s}
+.fx-dark :is(.kpis,.scores,.ag-stats,.stats)>:nth-child(3),.fx-dark :is(.ag-title,.intro)>:nth-child(3){animation-delay:.14s}
+.fx-dark :is(.kpis,.scores,.ag-stats,.stats)>:nth-child(4),.fx-dark :is(.ag-title,.intro)>:nth-child(4){animation-delay:.21s}
+.fx-dark :is(.kpis,.scores,.ag-stats,.stats)>:nth-child(5){animation-delay:.28s}
+.fx-dark :is(.kpis,.scores,.ag-stats,.stats)>:nth-child(6){animation-delay:.35s}
+.fx-dark .ag-stage{animation:fxStageIn 1.15s var(--fx-ease) .18s backwards}
+.fx-dark .ag-side>*{animation:fxSlideIn .9s var(--fx-ease) backwards}
+.fx-dark .ag-side>:nth-child(2){animation-delay:.12s}
+.fx-dark .col{animation:fxRiseIn .8s var(--fx-ease) backwards}
+.fx-dark .col:nth-child(2){animation-delay:.1s}.fx-dark .col:nth-child(3){animation-delay:.2s}
+.fx-dark .bars .track i{transform-origin:left;animation:fxGrow 1.1s var(--fx-ease) backwards}
+.fx-dark .fx-grad{animation:fxGradShift 9s linear infinite;filter:drop-shadow(0 0 18px rgba(52,211,153,.28))}
+@keyframes fxGradShift{from{background-position:0% 0}to{background-position:-300% 0}}
+
+/* ---- 4. A light that travels around important surfaces (animated gradient border) ---- */
+.fx-dark .score,.fx-dark .ag-stage{position:relative}
+.fx-dark .score::before,.fx-dark .ag-stage::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--fx-ang),transparent 0 60%,rgba(52,211,153,.05) 64%,rgba(52,211,153,.95) 84%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:fxSpinAng 8s linear infinite}
+.fx-dark .ag-pop[data-status="processing"]::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--fx-ang),transparent 0 55%,color-mix(in srgb,var(--c,#34d399) 30%,transparent) 66%,var(--c,#34d399) 86%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:fxSpinAng 2.2s linear infinite}
+@keyframes fxSpinAng{to{--fx-ang:360deg}}
+
+/* ---- 5. Micro-interactions: shine sweep on buttons, lift + glow on cards ---- */
+.fx-dark .btn:not(.ghost),.fx-dark .composer button,.fx-dark button.primary,.fx-dark .dish button,.fx-dark .advance,.tfh-btn.primary{position:relative;overflow:hidden}
+.fx-dark .btn:not(.ghost)::after,.fx-dark .composer button::after,.fx-dark button.primary::after,.fx-dark .dish button::after,.fx-dark .advance::after,.tfh-btn.primary::after{
+  content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.42) 50%,transparent 64%);transform:translateX(-135%);transition:transform .85s var(--fx-ease)}
+.fx-dark .btn:not(.ghost):hover::after,.fx-dark .composer button:hover::after,.fx-dark button.primary:hover::after,.fx-dark .dish button:hover::after,.fx-dark .advance:hover::after,.tfh-btn.primary:hover::after{transform:translateX(135%)}
+.fx-dark .btn:active,.fx-dark .composer button:active,.fx-dark .dish button:active{transform:translateY(1px) scale(.985)}
+.fx-dark :is(.dish,.score,.kpi,.hist li,.run-row,.fail,.stat,.ag-presets button,.chips button,.quick button){transition:transform .4s var(--fx-ease),box-shadow .4s var(--fx-ease),border-color .3s,background .3s}
+.fx-dark :is(.dish,.score,.kpi,.hist li,.run-row,.fail,.stat):hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 32px rgba(52,211,153,.12)}
+.fx-dark :is(.score,.kpi):hover{border-color:rgba(52,211,153,.4)!important}
+.fx-dark :is(.ag-presets button,.chips button,.quick button):hover{transform:translateY(-2px)}
+.fx-dark .heat div{transition:transform .25s var(--fx-ease),box-shadow .25s}
+.fx-dark .heat div:not(.h):hover{transform:scale(1.7);z-index:3;box-shadow:0 0 14px rgba(240,138,75,.7)}
+.fx-dark .kpi .v{text-shadow:0 0 26px rgba(52,211,153,.25)}
+
+/* ---- 6. Live status language: calm, readable, never frantic ---- */
+@keyframes fxBreath{0%,100%{box-shadow:0 14px 40px rgba(0,0,0,.4),0 0 0 0 var(--g,transparent)}50%{box-shadow:0 14px 40px rgba(0,0,0,.4),0 0 30px 2px var(--g,transparent)}}
+.fx-dark .ticket[data-status="pending"]{--g:rgba(242,179,94,.3);border-left-color:var(--fx-amber)}
+.fx-dark .ticket[data-status="preparing"]{--g:rgba(251,146,60,.34);border-left-color:#fb923c}
+.fx-dark .ticket[data-status="ready"]{--g:rgba(52,211,153,.42);border-left-color:var(--fx-em)}
+.fx-dark .ticket.late{--g:rgba(248,113,113,.46);border-left-color:var(--fx-red)}
+.fx-dark .ticket[data-status="ready"],.fx-dark .ticket.late{animation:fxBreath 2.6s ease-in-out infinite}
+.fx-dark .ticket[data-status="ready"].enter,.fx-dark .ticket.late.enter{animation:fxTicketIn .55s var(--fx-ease) both,fxBreath 2.6s ease-in-out .6s infinite}
+.fx-dark .ticket[data-status="ready"].moved,.fx-dark .ticket.late.moved{animation:fxTicketMove .8s var(--fx-ease) both,fxBreath 2.6s ease-in-out .8s infinite}
+.fx-dark .ticket .bar i{background:linear-gradient(90deg,var(--fx-em),#a7f3d0,var(--fx-em));background-size:200% 100%;animation:fxShimmer 2.4s linear infinite}
+.fx-dark .ticket.late .bar i{background:linear-gradient(90deg,var(--fx-red),#fecaca,var(--fx-red));background-size:200% 100%}
+@keyframes fxAlert{0%,100%{background-color:rgba(255,107,107,.10)}50%{background-color:rgba(255,107,107,.20)}}
+.fx-dark .alert.critical{animation:fxAlert 2.4s ease-in-out infinite}
+/* order tracking: the ring glows while time counts down, and bursts once when the order is ready */
+@keyframes fxRingGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(52,211,153,.35))}50%{filter:drop-shadow(0 0 17px rgba(52,211,153,.75))}}
+.fx-dark .hero[data-state="on_time"] .ring-fg{animation:fxRingGlow 2.8s ease-in-out infinite}
+@keyframes fxBurst{0%{opacity:0;transform:scale(.6)}25%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.fx-dark .hero[data-state="ready"]{position:relative}
+.fx-dark .hero[data-state="ready"]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 22% 50%,rgba(52,211,153,.4),transparent 55%);animation:fxBurst 1.8s ease-out 1 both}
+/* voice: sound-wave ripples around the orb, a spinner while thinking */
+.fx-dark .orb::before,.fx-dark .orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(62,207,142,.55);opacity:0;pointer-events:none}
+.fx-dark .orb[data-state="listening"]::before,.fx-dark .orb[data-state="listening"]::after,.fx-dark .orb[data-state="speaking"]::before,.fx-dark .orb[data-state="speaking"]::after{animation:fxRipple 2.4s ease-out infinite}
+.fx-dark .orb[data-state="listening"]::after,.fx-dark .orb[data-state="speaking"]::after{animation-delay:1.2s}
+.fx-dark .orb[data-state="listening"]::before,.fx-dark .orb[data-state="listening"]::after{border-color:rgba(240,138,75,.6)}
+.fx-dark .orb[data-state="speaking"]::before,.fx-dark .orb[data-state="speaking"]::after{border-color:rgba(167,139,250,.6)}
+.fx-dark .orb[data-state="thinking"]::before{opacity:1;inset:-8px;border:2px solid transparent;border-top-color:#8fc4ff;animation:fxSpin .9s linear infinite}
+@keyframes fxRipple{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.95);opacity:0}}
+.fx-dark .status{transition:opacity .3s}
+/* chat: guests' messages arrive from the right, the assistant's from the left */
+@keyframes fxMsgInUser{from{opacity:0;transform:translateX(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fxMsgInBot{from{opacity:0;transform:translateX(-18px) scale(.98)}to{opacity:1;transform:none}}
+.fx-dark .msg.user{animation:fxMsgInUser .5s var(--fx-ease) both}
+.fx-dark .msg.bot{animation:fxMsgInBot .5s var(--fx-ease) both}
+
+/* ---- 7. Utility classes you can drop into any HTML ---- */
+@keyframes fxFloatT{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes fxDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fxOrbit{to{transform:rotate(360deg)}}
+.fx-float{animation:fxFloatT 8s ease-in-out infinite}                 /* uses "translate", so it never fights other transforms */
+.fx-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:fxDraw 1.6s var(--fx-ease) .2s forwards}   /* SVG line that draws itself: add pathLength="1" to the <path> */
+.fx-glow{filter:drop-shadow(0 0 14px rgba(52,211,153,.5))}
+.fx-orbit{animation:fxOrbit 40s linear infinite}
+.fx-pulse-ring{position:relative}.fx-pulse-ring::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--fx-em);opacity:0;animation:fxRipple 2.4s ease-out infinite;pointer-events:none}
+
+/* ---- 8. Small screens: keep it light ---- */
+@media (max-width:720px){
+  body.fx-dark::after{display:none}
+  .fx-dark .score::before,.fx-dark .ag-stage::before{display:none}
+  .fx-dark :is(.dish,.score,.kpi,.hist li,.run-row,.fail,.stat):hover{transform:none}
+}
+
+/* ---- 9. Reduced motion: still beautiful, completely still ---- */
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  body.fx-dark::before,body.fx-dark::after,.fx-grad,.fx-float,.fx-orbit,.fx-pulse-ring::after{animation:none!important}
+  .fx-dark :is(.panel,.card,.fail,.dish,.hist li,.run-row,.kpis>*,.scores>*,.stats>*,.ag-stats>*,.ag-title>*,.intro>*,.ag-stage,.ag-side>*,.col,.msg,.ticket){animation:none!important}
+  .fx-dark .score::before,.fx-dark .ag-stage::before,.fx-dark .ag-pop::before{animation:none!important}
+  .fx-dark .orb::before,.fx-dark .orb::after,.fx-dark .hero::after,.fx-dark .ring-fg{animation:none!important}
+  .fx-draw{animation:none!important;stroke-dashoffset:0}
+}

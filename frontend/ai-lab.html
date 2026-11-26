@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Lab · TasteFlow</title>
+  <link rel="stylesheet" href="css/command.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/ailab.css" />
+  <link rel="stylesheet" href="css/tf-design.css" />
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/session.js"></script>
+  <script>TasteFlowSession.guard(["owner"]);</script>
+  <script src="js/ai-lab.js" defer></script>
+  <script src="js/ai-lab-labs.js" defer></script>
+  <script src="js/tf-fx.js" defer></script>
+</head>
+<body class="fx-dark">
+  <header class="bar"><a class="brand" href="command.html"><span class="mark">T</span> tasteflow<span class="dot">.</span> <small>AI Lab</small></a><nav></nav></header>
+  <main class="lab">
+    <section class="intro">
+      <h1>The lab where your assistant gets <span class="fx-grad">tougher</span>.</h1>
+      <p class="muted">Break it with messy input, watch it think step by step, teach it new phrases, and prove every improvement with numbers. English, हिन्दी and Hinglish. Nothing here changes your menu or orders.</p>
+      <div class="actions"><button id="report" class="btn" type="button">⬇ Download report</button><span id="mode" class="pill-mode"></span></div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Lab tools">
+      <button role="tab" data-tab="overview" aria-selected="true">📊 Overview</button>
+      <button role="tab" data-tab="stress" aria-selected="false">💥 Stress test</button>
+      <button role="tab" data-tab="xray" aria-selected="false">🔬 X-ray</button>
+      <button role="tab" data-tab="teach" aria-selected="false">🎓 Teach</button>
+      <button role="tab" data-tab="play" aria-selected="false">🧪 Playground</button>
+    </nav>
+    <p id="status" class="status" role="status"></p>
+
+    <!-- ============================== OVERVIEW ============================== -->
+    <div id="tab-overview" class="tab" role="tabpanel">
+      <section class="scores" aria-label="Headline scores">
+        <article class="score"><div class="s-label">① Honest score <small>rules · fresh sentences, first run</small></div><div id="s-honest" class="s-big">–</div>
+          <p class="muted">Measured on sentences the assistant had never seen. <b>This is the number to quote.</b></p></article>
+        <article class="score"><div class="s-label">② The whole assistant <small>exactly what guests get</small></div><div id="s-assistant" class="s-big">–</div>
+          <p class="muted" id="s-assistant-note">Rules first, and the free AI when the rules are unsure.</p><button id="m-assistant" class="btn" type="button">Measure now</button></article>
+        <article class="score"><div class="s-label">③ Free AI alone <small>Ollama on your computer</small></div><div id="s-llm" class="s-big">–</div>
+          <p class="muted" id="llm-line"></p><div class="actions"><button id="llm-test" class="btn ghost" type="button">Test connection</button><button id="m-llm" class="btn ghost" type="button">Measure</button></div></article>
+      </section>
+
+      <section class="card">
+        <div class="head"><h2>What is it good at? <small>pick a set of test sentences</small></h2>
+          <select id="set" aria-label="Test sentences"></select></div>
+        <p id="set-note" class="muted"></p>
+        <div class="two"><div><h3>By job</h3><div id="by-cat" class="bars"></div></div><div><h3>By language</h3><div id="by-lang" class="bars"></div></div></div>
+      </section>
+
+      <section class="card"><h2>Where it goes wrong <small id="wrong-title"></small></h2><div id="wrong" class="wrong"></div></section>
+
+      <section class="card"><h2>Progress over time <small>every measurement you run is saved</small></h2><div id="chart" class="chart"></div>
+        <div class="legend2"><i style="background:#3ecf8e"></i> rules <i style="background:#f08a4b"></i> whole assistant <i style="background:#5aa9ff"></i> free AI alone <i style="background:#c084fc"></i> stress test</div></section>
+    </div>
+
+    <!-- ============================== STRESS TEST ============================== -->
+    <div id="tab-stress" class="tab" role="tabpanel" hidden>
+      <section class="card hero-card">
+        <h2>💥 Break it <small>how does it cope with messy, real-world input?</small></h2>
+        <p class="muted">Takes every sentence the assistant understands <b>perfectly</b> today, makes it messy in 7 different ways (typos, SHOUTING, fillers, voice-style, rambling, emoji, spacing), and counts what still works. Real guests type like this.</p>
+        <div class="actions"><button id="st-run" class="btn" type="button">💥 Break it</button><button id="st-seed" class="btn ghost" type="button">🎲 New random seed</button><span id="st-seed-l" class="muted"></span></div>
+      </section>
+      <div id="st-out" hidden>
+        <section class="card gauge-row">
+          <div class="gauge"><svg viewBox="0 0 140 140" role="img" aria-label="Resilience"><circle cx="70" cy="70" r="58" class="g-bg"/><circle id="st-ring" cx="70" cy="70" r="58" class="g-fg" pathLength="100"/></svg><div class="g-text"><b id="st-pct">0%</b><span>resilience</span></div></div>
+          <div class="g-copy"><h2 id="st-head"></h2><p id="st-sub" class="muted"></p><p id="st-weak" class="callout"></p></div>
+        </section>
+        <section class="card"><h2>How each kind of mess went <small>weakest first. Click a row for examples</small></h2><div id="st-bars" class="st-bars"></div></section>
+        <section class="card"><h2>What gets mixed up <small>the assistant's most common mistakes under noise</small></h2><div id="st-conf" class="wrong"></div></section>
+      </div>
+    </div>
+
+    <!-- ============================== X-RAY ============================== -->
+    <div id="tab-xray" class="tab" role="tabpanel" hidden>
+      <section class="card hero-card">
+        <h2>🔬 X-ray <small>watch one sentence being understood, step by step</small></h2>
+        <form id="xr-form" class="probe"><input id="xr-text" placeholder="e.g. bhai panner tikka kitne ka hai aur ek cofee add karo" aria-label="Sentence to X-ray" required maxlength="300">
+          <select id="xr-role"><option value="customer">as a guest</option><option value="owner">as the owner</option></select>
+          <select id="xr-state"><option value="empty">empty cart</option><option value="cart">cart has items</option><option value="shown1">one dish just shown</option><option value="placed">order placed</option><option value="confirm">asked to confirm</option></select>
+          <button class="btn" type="submit">🔬 X-ray it</button></form>
+        <div id="xr-ex" class="chips-row" aria-label="Examples"></div>
+      </section>
+      <div id="xr-out" class="pipe" hidden></div>
+    </div>
+
+    <!-- ============================== TEACH ============================== -->
+    <div id="tab-teach" class="tab" role="tabpanel" hidden>
+      <section class="card hero-card">
+        <h2>🎓 Teach the assistant <small>no code, takes effect straight away</small></h2>
+        <p class="muted">If guests say something the assistant doesn't understand, teach it. A taught phrase can only mean a command it already knows, or one of your real dishes, so it can never be taught anything unsafe.</p>
+        <form id="te-form" class="teach-form">
+          <label>When someone says<input id="te-phrase" placeholder="e.g. kitna wait karna padega" maxlength="60" required></label>
+          <label>it means
+            <select id="te-kind"><option value="command">a command</option><option value="dish">a dish</option></select></label>
+          <label>this<select id="te-target" aria-label="Meaning"></select></label>
+          <label class="wide">Test with this sentence (optional)<input id="te-example" placeholder="defaults to the phrase itself" maxlength="300"></label>
+          <div class="actions wide"><button id="te-preview" class="btn ghost" type="button">👁 Preview</button><button class="btn" type="submit">🎓 Teach it</button></div>
+        </form>
+        <div id="te-prev" class="cols" hidden>
+          <div class="col"><h3>Before</h3><ul id="te-before"></ul></div><div class="col"><h3>After</h3><ul id="te-after"></ul></div>
+        </div>
+      </section>
+      <section class="card"><h2>What you have taught <small id="te-count"></small></h2><div id="te-list" class="wrong"></div></section>
+      <section class="card"><h2>Real messages it could not understand <small id="te-fixed"></small></h2><div id="unknown" class="wrong"></div></section>
+    </div>
+
+    <!-- ============================== PLAYGROUND ============================== -->
+    <div id="tab-play" class="tab" role="tabpanel" hidden>
+      <section class="card"><h2>Try a sentence <small>see how the rules and the AI understand it. Nothing is executed.</small></h2>
+        <form id="probe" class="probe"><input id="p-text" placeholder="e.g. bhai ek pizza aur do cold coffee add kar do" aria-label="Sentence" required>
+          <select id="p-role"><option value="customer">as a guest</option><option value="owner">as the owner</option></select>
+          <select id="p-state"><option value="empty">empty cart</option><option value="cart">cart has items</option><option value="shown1">one dish just shown</option><option value="placed">order placed</option><option value="confirm">asked to confirm</option></select>
+          <button class="btn" type="submit">Compare</button></form>
+        <div id="p-out" class="cols" hidden>
+          <div class="col"><h3>⚙ Rules <small id="p-rules-ms"></small></h3><ul id="p-rules"></ul><p class="fine" id="p-norm"></p></div>
+          <div class="col"><h3>🧠 Free AI <small id="p-ai-ms"></small></h3><ul id="p-ai"></ul></div>
+        </div>
+        <form id="save" class="probe" hidden><span class="muted">Is the answer wrong? Save it as a test. It should mean:</span>
+          <select id="s-expect" aria-label="What it should mean"></select><button class="btn ghost" type="submit">Save as test sentence</button></form>
+      </section>
+      <section class="card"><h2>Your test sentences <small>sentences you added, with what they should mean</small></h2>
+        <div class="actions"><button id="m-mine" class="btn ghost" type="button">Run them on the whole assistant</button></div>
+        <div id="mine" class="wrong"></div></section>
+    </div>
+  </main>
+</body>
+</html>
