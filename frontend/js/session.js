@@ -12,7 +12,7 @@ window.TasteFlowSession = (() => {
     owner: [
       ["command.html", "Command Center"],
       ["menu-admin.html", "Menu Manager"],
-      ["ai-lab.html", "AI Lab"],
+      // ["ai-lab.html", "AI Lab"],
       ["kitchen.html", "Kitchen"],
       ["agents.html", "Agent Console"],
       ["owner.html", "Classic dashboard"],
